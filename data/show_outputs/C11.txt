@@ -1,0 +1,8 @@
+# C11 -- show-command evidence
+# Topology: SW1 Fa0/24 <-> SW2 Fa0/24 inter-switch link, VLANs 10/20/30
+
+SW1# show interfaces trunk
+Port   Mode  Encapsulation  Status    Native vlan
+Fa0/24 on    802.1q         trunking  1
+Port   Vlans allowed on trunk
+Fa0/24 10,30

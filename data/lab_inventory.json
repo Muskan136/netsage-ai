@@ -1,0 +1,93 @@
+{
+  "_comment": "Machine-readable snapshot of the Packet Tracer lab. The rule checker validates this deterministically, with no AI involved.",
+  "hosts": [
+    {"name": "PC1",  "ip": "192.168.10.5",  "mask": "255.255.255.0",   "gateway": "192.168.10.1",  "vlan": 10, "switch": "SW1", "port": "Fa0/1"},
+    {"name": "PC2",  "ip": "192.168.20.50", "mask": "255.255.255.0",   "gateway": "192.168.20.254","vlan": 20, "switch": "SW1", "port": "Fa0/2"},
+    {"name": "PC5",  "ip": "192.168.10.20", "mask": "255.255.255.0",   "gateway": "192.168.10.1",  "vlan": 10, "switch": "SW1", "port": "Fa0/5"},
+    {"name": "PC6",  "ip": "192.168.10.20", "mask": "255.255.255.0",   "gateway": "192.168.10.1",  "vlan": 10, "switch": "SW1", "port": "Fa0/6"},
+    {"name": "PC8",  "ip": "192.168.10.30", "mask": "255.255.255.0",   "gateway": "192.168.10.1",  "vlan": 10, "switch": "SW1", "port": "Fa0/8"},
+    {"name": "PC9",  "ip": "192.168.50.10", "mask": "255.255.255.192", "gateway": "192.168.50.65", "vlan": 50, "switch": "SW3", "port": "Fa0/9"},
+    {"name": "PC11", "ip": "192.168.10.44", "mask": "255.255.0.0",     "gateway": "192.168.10.1",  "vlan": 10, "switch": "SW1", "port": "Fa0/11"},
+    {"name": "PC19", "ip": "192.168.55.10", "mask": "255.255.255.0",   "gateway": "192.168.55.1",  "vlan": 50, "switch": "SW3", "port": "Fa0/18"},
+    {"name": "SRV1", "ip": "192.168.30.10", "mask": "255.255.255.0",   "gateway": "192.168.30.1",  "vlan": 30, "switch": "SW2", "port": "Fa0/10"}
+  ],
+  "devices": [
+    {
+      "name": "SW1",
+      "type": "switch",
+      "vlans": [1, 10, 20, 30, 150],
+      "interfaces": [
+        {"name": "Fa0/1",  "status": "up",                     "mode": "access", "access_vlan": 1},
+        {"name": "Fa0/2",  "status": "up",                     "mode": "access", "access_vlan": 20},
+        {"name": "Fa0/5",  "status": "up",                     "mode": "access", "access_vlan": 10},
+        {"name": "Fa0/6",  "status": "up",                     "mode": "access", "access_vlan": 10},
+        {"name": "Fa0/8",  "status": "administratively down",  "mode": "access", "access_vlan": 10},
+        {"name": "Fa0/11", "status": "up",                     "mode": "access", "access_vlan": 10},
+        {"name": "Fa0/24", "status": "up", "mode": "trunk", "allowed_vlans": [10, 30]}
+      ]
+    },
+    {
+      "name": "SW2",
+      "type": "switch",
+      "vlans": [1, 10, 20, 30, 40],
+      "interfaces": [
+        {"name": "Fa0/10", "status": "up", "mode": "access", "access_vlan": 30},
+        {"name": "Fa0/24", "status": "up", "mode": "trunk", "allowed_vlans": [10, 20, 30]},
+        {"name": "Vlan40", "status": "administratively down", "mode": "svi", "ip": "192.168.40.1", "mask": "255.255.255.0"}
+      ]
+    },
+    {
+      "name": "SW3",
+      "type": "switch",
+      "vlans": [1, 50],
+      "interfaces": [
+        {"name": "Fa0/9",  "status": "up", "mode": "access", "access_vlan": 50},
+        {"name": "Fa0/18", "status": "up", "mode": "access", "access_vlan": 50},
+        {"name": "Fa0/24", "status": "up", "mode": "trunk", "allowed_vlans": [1, 50]}
+      ]
+    },
+    {
+      "name": "R1",
+      "type": "router",
+      "interfaces": [
+        {"name": "Gi0/0.10", "status": "up",   "ip": "192.168.10.1", "mask": "255.255.255.0", "encapsulation": 10},
+        {"name": "Gi0/0.20", "status": "up",   "ip": "192.168.20.1", "mask": "255.255.255.0", "encapsulation": null},
+        {"name": "Gi0/0.30", "status": "up",   "ip": "192.168.30.1", "mask": "255.255.255.0", "encapsulation": 30},
+        {"name": "Se0/0/0",  "status": "up",   "ip": "10.10.10.1",   "mask": "255.255.255.252", "encapsulation": null}
+      ],
+      "routes": [
+        {"network": "192.168.10.0", "mask": "255.255.255.0", "type": "connected"},
+        {"network": "192.168.20.0", "mask": "255.255.255.0", "type": "connected"},
+        {"network": "192.168.30.0", "mask": "255.255.255.0", "type": "connected"},
+        {"network": "10.10.10.0",   "mask": "255.255.255.252", "type": "connected"}
+      ],
+      "nat": {"inside_interfaces": [], "outside_interfaces": ["Se0/0/0"], "overload": true}
+    },
+    {
+      "name": "R3",
+      "type": "router",
+      "interfaces": [
+        {"name": "Gi0/1",   "status": "up", "ip": "192.168.40.1", "mask": "255.255.255.0", "encapsulation": null},
+        {"name": "Se0/0/0", "status": "up", "ip": "10.10.10.2",   "mask": "255.255.255.252", "encapsulation": null}
+      ],
+      "routes": [
+        {"network": "192.168.40.0", "mask": "255.255.255.0", "type": "connected"},
+        {"network": "10.10.10.0",   "mask": "255.255.255.252", "type": "connected"}
+      ]
+    },
+    {
+      "name": "R5",
+      "type": "router",
+      "interfaces": [
+        {"name": "Gi0/1", "status": "up", "ip": "192.168.50.65", "mask": "255.255.255.192", "encapsulation": null}
+      ],
+      "routes": [
+        {"network": "192.168.50.64", "mask": "255.255.255.192", "type": "connected"}
+      ]
+    }
+  ],
+  "required_reachability": [
+    {"from": "PC1",  "to_network": "192.168.30.0", "mask": "255.255.255.0",  "via_device": "R1"},
+    {"from": "PC19", "to_network": "10.1.1.0",     "mask": "255.255.255.0",  "via_device": "R3"}
+  ]
+}

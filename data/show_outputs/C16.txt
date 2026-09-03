@@ -1,0 +1,9 @@
+# C16 -- show-command evidence
+# Topology: SW1 and SW2 dual-linked; VLAN 10 users report slowness
+
+SW1# show spanning-tree vlan 10
+Spanning tree enabled protocol ieee
+(no root port elected, both links forwarding)
+SW1# show run interface fa0/23
+interface FastEthernet0/23
+ spanning-tree bpdufilter enable

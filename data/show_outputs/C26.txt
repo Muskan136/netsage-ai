@@ -1,0 +1,8 @@
+# C26 -- show-command evidence
+# Topology: PC18 -> SW1 -> R1 -> ISP; PAT configured
+
+R1# show ip nat statistics
+Total active translations: 4095 (1 static, 4094 dynamic)
+Pool NATPOOL: netmask 255.255.255.248
+ start 203.0.113.8 end 203.0.113.10
+ allocated 3 (100%) misses 1877

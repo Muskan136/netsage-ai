@@ -1,0 +1,10 @@
+# C05 -- show-command evidence
+# Topology: PC4 -> SW1 -> R1 -> DNS server 8.8.8.8 reachable via ISP
+
+PC4> ipconfig /all
+IPv4 Address . . : 192.168.10.25
+DNS Servers  . . : 192.168.10.250
+PC4> ping 192.168.10.250
+Request timed out.
+SW1# show ip int brief | include 250
+(no entry)

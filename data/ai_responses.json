@@ -1,0 +1,638 @@
+{
+  "model": "claude-opus-5",
+  "generated_at": "2026-09-03T18:02:54.332325+00:00",
+  "mode": "recorded",
+  "note": "Recorded fixture set so the dashboard and demo run offline. Regenerate live responses with: python src/ai_diagnose.py --live",
+  "responses": [
+    {
+      "case_id": "C01",
+      "root_cause": "Access port Fa0/1 is in VLAN 1 instead of VLAN 10.",
+      "osi_layer": "L2",
+      "concept_tag": "VLAN",
+      "confidence": "high",
+      "evidence": [
+        "switchport mode access",
+        "switchport access vlan 1"
+      ],
+      "next_command": "show vlan brief",
+      "fix_steps": [
+        "SW1(config-if)# switchport access vlan 10 on Fa0/1",
+        "then re-test ping to gateway."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C02",
+      "root_cause": "Default gateway on PC2 is wrong (.254 configured, router is .1).",
+      "osi_layer": "L3",
+      "concept_tag": "Gateway",
+      "confidence": "high",
+      "evidence": [
+        "Default Gateway . : 192.168.20.254",
+        "GigabitEthernet0/0  192.168.20.1  YES manual up  up"
+      ],
+      "next_command": "ipconfig on host",
+      "fix_steps": [
+        "Set PC2 default gateway to 192.168.20.1 (or add a secondary address on R1)."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C03",
+      "root_cause": "The DHCP pool LAN30 on R2 is misconfigured and is not handing out addresses.",
+      "osi_layer": "L3",
+      "concept_tag": "DHCP",
+      "confidence": "medium",
+      "evidence": [
+        "ip dhcp pool LAN30",
+        "network 192.168.30.0 255.255.255.0"
+      ],
+      "next_command": "show ip dhcp binding",
+      "fix_steps": [
+        "Recreate the DHCP pool LAN30 on R2",
+        "Verify with show ip dhcp pool"
+      ],
+      "verification": "PC3 receives an address in 192.168.30.0/24.",
+      "alternate_hypotheses": [
+        "Broken uplink between SW2 and R2"
+      ],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C04",
+      "root_cause": "Missing static or dynamic route to 10.1.1.0/24 on R3.",
+      "osi_layer": "L3",
+      "concept_tag": "Routing",
+      "confidence": "high",
+      "evidence": [
+        "R3# ping 10.1.1.10",
+        ".....  Success rate is 0 percent (0/5)"
+      ],
+      "next_command": "show ip route",
+      "fix_steps": [
+        "Add: ip route 10.1.1.0 255.255.255.0 10.10.10.1 (or advertise the network in OSPF)."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C05",
+      "root_cause": "Configured DNS server 192.168.10.250 is offline or nonexistent.",
+      "osi_layer": "L7",
+      "concept_tag": "DNS",
+      "confidence": "high",
+      "evidence": [
+        "Request timed out.",
+        "(no entry)"
+      ],
+      "next_command": "ipconfig /all",
+      "fix_steps": [
+        "Point PC4 at a reachable DNS server (192.168.10.10) or bring the DNS host online."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C06",
+      "root_cause": "Duplicate IPv4 address 192.168.10.20 assigned to two hosts.",
+      "osi_layer": "L3",
+      "concept_tag": "Duplicate-IP",
+      "confidence": "high",
+      "evidence": [
+        "IPv4 Address . . : 192.168.10.20",
+        "(two ports flapping for the same host entry)"
+      ],
+      "next_command": "arp -a",
+      "fix_steps": [
+        "Change PC6 to an unused address or move both hosts to DHCP with a reservation."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C07",
+      "root_cause": "Inbound ACL BLOCK_SALES denies VLAN 10 to VLAN 30 traffic.",
+      "osi_layer": "L3/L4",
+      "concept_tag": "ACL",
+      "confidence": "high",
+      "evidence": [
+        "Outgoing access list is not set",
+        "Inbound access list is BLOCK_SALES"
+      ],
+      "next_command": "show access-lists",
+      "fix_steps": [
+        "Remove or scope ACE 10",
+        "or reorder the ACL to permit the required flow",
+        "then clear counters."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C08",
+      "root_cause": "Missing ip nat inside on the LAN interface, so no translations are built.",
+      "osi_layer": "L3",
+      "concept_tag": "NAT",
+      "confidence": "high",
+      "evidence": [
+        "ip address 192.168.1.1 255.255.255.0",
+        "(no ip nat inside)"
+      ],
+      "next_command": "show ip nat translations",
+      "fix_steps": [
+        "R1(config-if)# ip nat inside on Gi0/0 and ip nat outside on Se0/0/0."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C09",
+      "root_cause": "The guest wireless password policy is weak, allowing unauthorised association to the network.",
+      "osi_layer": "L2",
+      "concept_tag": "Wireless-Security",
+      "confidence": "low",
+      "evidence": [
+        "switchport mode trunk"
+      ],
+      "next_command": "show running-config | section dot11",
+      "fix_steps": [
+        "Enforce WPA2 on the guest SSID",
+        "Rotate the guest passphrase"
+      ],
+      "verification": "Only authorised clients can associate.",
+      "alternate_hypotheses": [
+        "Missing ACL between guest and internal VLANs"
+      ],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C10",
+      "root_cause": "Switchport Fa0/8 is administratively shut down.",
+      "osi_layer": "L1",
+      "concept_tag": "Interface-Down",
+      "confidence": "high",
+      "evidence": [
+        "interface FastEthernet0/8",
+        "shutdown"
+      ],
+      "next_command": "show ip interface brief",
+      "fix_steps": [
+        "SW1(config-if)# no shutdown on Fa0/8 and confirm the port moves to up/up."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C11",
+      "root_cause": "VLAN 20 is not in the trunk allowed-VLAN list.",
+      "osi_layer": "L2",
+      "concept_tag": "Trunking",
+      "confidence": "high",
+      "evidence": [
+        "Port   Vlans allowed on trunk",
+        "Fa0/24 10,30"
+      ],
+      "next_command": "show interfaces trunk",
+      "fix_steps": [
+        "SW1(config-if)# switchport trunk allowed vlan add 20 (mirror the change on SW2)."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C12",
+      "root_cause": "Gateway 192.168.50.65 is outside the /26 subnet of PC9 (.0 to .63).",
+      "osi_layer": "L3",
+      "concept_tag": "Subnetting",
+      "confidence": "high",
+      "evidence": [
+        "Default Gateway. : 192.168.50.65",
+        "GigabitEthernet0/1  192.168.50.65  YES manual up up"
+      ],
+      "next_command": "ipconfig",
+      "fix_steps": [
+        "Re-address PC9 into 192.168.50.64/26",
+        "or move the R5 address into the .0/26 block."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C13",
+      "root_cause": "Missing ip helper-address so DHCP broadcasts are not relayed.",
+      "osi_layer": "L3",
+      "concept_tag": "DHCP",
+      "confidence": "high",
+      "evidence": [
+        "(no ip helper-address)",
+        "(empty)"
+      ],
+      "next_command": "show run interface <subif>",
+      "fix_steps": [
+        "R1(config-subif)# ip helper-address 192.168.99.10 pointing at the DHCP server."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C14",
+      "root_cause": "Mismatched OSPF hello and dead timers between R1 and R2.",
+      "osi_layer": "L3",
+      "concept_tag": "Routing-OSPF",
+      "confidence": "high",
+      "evidence": [
+        "Hello 10, Dead 40, Area 0",
+        "Hello 30, Dead 120, Area 0"
+      ],
+      "next_command": "show ip ospf neighbor",
+      "fix_steps": [
+        "Align timers: R2(config-if)# ip ospf hello-interval 10 and ip ospf dead-interval 40."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C15",
+      "root_cause": "ACL permits ICMP but denies TCP/80, so ping works and HTTP fails.",
+      "osi_layer": "L4",
+      "concept_tag": "ACL",
+      "confidence": "high",
+      "evidence": [
+        "20 deny tcp any any eq www (312 matches)",
+        "30 permit ip any any"
+      ],
+      "next_command": "show access-lists",
+      "fix_steps": [
+        "Insert a permit for tcp any host 10.1.1.20 eq www above the deny",
+        "then clear counters."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C16",
+      "root_cause": "BPDU filter disabled STP on a redundant link, creating a Layer 2 loop.",
+      "osi_layer": "L2",
+      "concept_tag": "STP",
+      "confidence": "medium",
+      "evidence": [
+        "interface FastEthernet0/23",
+        "spanning-tree bpdufilter enable"
+      ],
+      "next_command": "show spanning-tree vlan <id>",
+      "fix_steps": [
+        "Remove spanning-tree bpdufilter and verify one link moves to blocking state."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C17",
+      "root_cause": "Port-security violation err-disabled the port after the MAC address changed.",
+      "osi_layer": "L2",
+      "concept_tag": "Port-Security",
+      "confidence": "high",
+      "evidence": [
+        "Last Source Addr  : 00E0.B0AA.1234",
+        "Security Violation Count : 1"
+      ],
+      "next_command": "show interfaces status",
+      "fix_steps": [
+        "Clear the sticky MAC",
+        "then shutdown / no shutdown Fa0/12 (or enable errdisable recovery)."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C18",
+      "root_cause": "A faulty or too-long Ethernet cable is causing late collisions and runts on the uplink.",
+      "osi_layer": "L1",
+      "concept_tag": "Cabling",
+      "confidence": "medium",
+      "evidence": [
+        "1043 late collisions, 217 runts"
+      ],
+      "next_command": "show interfaces fa0/1 counters errors",
+      "fix_steps": [
+        "Replace the patch cable between SW1 Fa0/1 and R1 Gi0/1"
+      ],
+      "verification": "Error counters stop incrementing after the cable swap.",
+      "alternate_hypotheses": [
+        "Duplex mismatch"
+      ],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C19",
+      "root_cause": "Inbound ACL on the outside interface drops all traffic to the translated server.",
+      "osi_layer": "L3/L4",
+      "concept_tag": "NAT",
+      "confidence": "medium",
+      "evidence": [
+        "Extended IP access list OUTSIDE_IN",
+        "10 deny ip any any (2044 matches)"
+      ],
+      "next_command": "show ip nat translations",
+      "fix_steps": [
+        "Permit tcp any host 203.0.113.50 eq <port> before the deny",
+        "then re-test from outside."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C20",
+      "root_cause": "AP port is an access port in VLAN 1 instead of a trunk carrying client VLAN 60.",
+      "osi_layer": "L2",
+      "concept_tag": "Wireless",
+      "confidence": "medium",
+      "evidence": [
+        "WAP: management VLAN 1, client VLAN 60",
+        "Pool WLAN60 : 0 leases"
+      ],
+      "next_command": "show run interface <ap-port>",
+      "fix_steps": [
+        "Convert Fa0/20 to a trunk with native VLAN 1 and allowed VLAN 60."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C21",
+      "root_cause": "R2 is not advertising 192.168.70.0/24 into RIP, giving asymmetric reachability.",
+      "osi_layer": "L3",
+      "concept_tag": "Routing-RIP",
+      "confidence": "medium",
+      "evidence": [
+        "network 10.0.0.0",
+        "(192.168.70.0 not advertised)"
+      ],
+      "next_command": "show ip route",
+      "fix_steps": [
+        "R2(config-router)# network 192.168.70.0",
+        "then verify the route appears on R1."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C22",
+      "root_cause": "SVI Vlan40 is administratively down.",
+      "osi_layer": "L3",
+      "concept_tag": "SVI",
+      "confidence": "high",
+      "evidence": [
+        "Vlan40  192.168.40.1  YES manual administratively down down",
+        "40  FINANCE  active  Fa0/14, Fa0/15"
+      ],
+      "next_command": "show ip interface brief",
+      "fix_steps": [
+        "SW2(config)# interface vlan 40 then no shutdown; save with copy run start."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C23",
+      "root_cause": "The primary DNS server 192.168.99.53 is misconfigured and returning delayed answers.",
+      "osi_layer": "L7",
+      "concept_tag": "DNS",
+      "confidence": "low",
+      "evidence": [
+        "DNS request timed out."
+      ],
+      "next_command": "nslookup srv1.lab.local 192.168.99.53",
+      "fix_steps": [
+        "Restart the DNS service on 192.168.99.53"
+      ],
+      "verification": "Lookups return promptly.",
+      "alternate_hypotheses": [
+        "Secondary DNS unreachable"
+      ],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C24",
+      "root_cause": "DCE end is missing clock rate, so the serial link never comes up.",
+      "osi_layer": "L1",
+      "concept_tag": "WAN-Serial",
+      "confidence": "high",
+      "evidence": [
+        "DCE V.35 cable, no clock rate set",
+        "Serial0/0/0  10.0.0.1  YES manual down down"
+      ],
+      "next_command": "show controllers serial",
+      "fix_steps": [
+        "R1(config-if)# clock rate 64000 on the DCE end",
+        "then no shutdown on both sides."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C25",
+      "root_cause": "Subinterface Gi0/0.20 is missing its encapsulation dot1Q 20 statement.",
+      "osi_layer": "L2/L3",
+      "concept_tag": "Inter-VLAN",
+      "confidence": "high",
+      "evidence": [
+        "ip address 192.168.20.1 255.255.255.0",
+        "(no encapsulation dot1Q 20)"
+      ],
+      "next_command": "show run",
+      "fix_steps": [
+        "R1(config-subif)# encapsulation dot1Q 20 before the IP address",
+        "then verify with show vlans."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C26",
+      "root_cause": "Too many hosts are on the inside network and the router has run out of memory for translations.",
+      "osi_layer": "L3",
+      "concept_tag": "NAT",
+      "confidence": "low",
+      "evidence": [
+        "Total active translations: 4095"
+      ],
+      "next_command": "show processes memory",
+      "fix_steps": [
+        "Reduce the number of hosts",
+        "Reload the router to clear memory"
+      ],
+      "verification": "Translation count drops.",
+      "alternate_hypotheses": [
+        "NAT pool exhaustion"
+      ],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C27",
+      "root_cause": "VLAN 50 does not exist on SW1 (VTP transparent, VLAN never created there).",
+      "osi_layer": "L2",
+      "concept_tag": "VLAN",
+      "confidence": "medium",
+      "evidence": [
+        "(no VLAN 50)",
+        "VTP Mode: Transparent"
+      ],
+      "next_command": "show vlan brief",
+      "fix_steps": [
+        "Create VLAN 50 on SW1 and allow it on the interconnecting trunks."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C28",
+      "root_cause": "Management SVI has no IP address and is shut down.",
+      "osi_layer": "L3",
+      "concept_tag": "Management",
+      "confidence": "high",
+      "evidence": [
+        "Vlan1  unassigned  YES unset  administratively down  down",
+        "SSH Enabled - version 2"
+      ],
+      "next_command": "show ip interface brief",
+      "fix_steps": [
+        "Assign an IP to the management SVI",
+        "no shutdown",
+        "and set ip default-gateway."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C29",
+      "root_cause": "The ISP link is congested, causing large transfers to time out.",
+      "osi_layer": "L3",
+      "concept_tag": "Performance",
+      "confidence": "low",
+      "evidence": [],
+      "next_command": "show interfaces | include rate",
+      "fix_steps": [
+        "Contact the ISP",
+        "Apply QoS on the WAN interface"
+      ],
+      "verification": "Throughput improves.",
+      "alternate_hypotheses": [
+        "MTU black hole"
+      ],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C30",
+      "root_cause": "Voice VLAN not configured on the access port.",
+      "osi_layer": "L2",
+      "concept_tag": "VoIP-VLAN",
+      "confidence": "high",
+      "evidence": [
+        "(no switchport voice vlan)",
+        "150  VOICE  active"
+      ],
+      "next_command": "show run interface <port>",
+      "fix_steps": [
+        "SW1(config-if)# switchport voice vlan 150 and confirm with show interfaces fa0/22 switchport."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C31",
+      "root_cause": "R4 is missing a default route toward the ISP.",
+      "osi_layer": "L3",
+      "concept_tag": "Routing",
+      "confidence": "medium",
+      "evidence": [
+        "S* 0.0.0.0/0 [1/0] via 10.0.45.5"
+      ],
+      "next_command": "show ip route",
+      "fix_steps": [
+        "Add a default route on R4 toward the ISP"
+      ],
+      "verification": "Traceroute reaches 8.8.8.8.",
+      "alternate_hypotheses": [
+        "Routing loop between R4 and R5"
+      ],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    },
+    {
+      "case_id": "C32",
+      "root_cause": "No NTP source configured; devices use uptime timestamps.",
+      "osi_layer": "L7",
+      "concept_tag": "Observability",
+      "confidence": "high",
+      "evidence": [
+        "(no associations)",
+        "Log Buffer (4096 bytes): timestamps uptime"
+      ],
+      "next_command": "show ntp status",
+      "fix_steps": [
+        "Configure ntp server <ip> on all devices and service timestamps log datetime msec."
+      ],
+      "verification": "Re-test the original symptom and confirm the fault indicator is gone.",
+      "alternate_hypotheses": [],
+      "requires_human_review": true,
+      "_model": "claude-opus-5"
+    }
+  ]
+}

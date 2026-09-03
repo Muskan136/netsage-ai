@@ -1,0 +1,12 @@
+# C21 -- show-command evidence
+# Topology: PC13 -> SW1 -> R1 -> R2 -> PC14 (RIPv2 domain)
+
+R2# show ip route
+R  192.168.10.0/24 [120/1] via 10.0.0.1
+R1# show ip route
+(no route to 192.168.70.0/24)
+R2# show run | section rip
+router rip
+ version 2
+ network 10.0.0.0
+(192.168.70.0 not advertised)

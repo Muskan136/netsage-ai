@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetSage AI — Troubleshooting Dashboard</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1a1a18; --muted: #6b6b66;
+    --line: #e2e2dd; --accent: #2f6f9f; --accent2: #6a5acd;
+    --ok: #2e7d32; --warn: #b26a00; --bad: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17171a; --panel: #202024; --ink: #ececea; --muted: #a0a09a;
+      --line: #33333a; --accent: #6aa6d6; --accent2: #9d90e8;
+      --ok: #6cc070; --warn: #e0a144; --bad: #e2685e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 72px; }
+  header.top { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0; }
+  .kpis { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-bottom: 32px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .kpi .v { font-size: 30px; font-weight: 650; letter-spacing: -0.02em; }
+  .kpi .l { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+  .kpi .h { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  section { margin-bottom: 36px; }
+  h2 { font-size: 19px; margin: 0 0 14px; }
+  .grid2 { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .panel h3 { margin: 0 0 14px; font-size: 15px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+  .bar-row { display: grid; grid-template-columns: 140px 1fr 34px; gap: 10px;
+    align-items: center; margin-bottom: 7px; font-size: 13px; }
+  .bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { background: var(--line); border-radius: 4px; height: 14px; overflow: hidden; }
+  .bar-fill { display: block; height: 100%; border-radius: 4px; }
+  .bar-value { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  .pill { color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+  .pill.sm { font-size: 11px; padding: 2px 8px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px; margin-bottom: 14px; }
+  .card header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .card h3 { margin: 0; font-size: 15px; }
+  .card p { margin: 6px 0; }
+  .note { color: var(--muted); }
+  .flag { color: var(--bad); font-weight: 600; }
+  .rules li { margin-bottom: 5px; }
+  footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 18px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>NetSage AI</h1>
+  <p class="sub">AI-assisted troubleshooting for Cisco lab networks — every diagnosis reviewed by a human before it counts.</p>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="l">Cases</div><div class="v">32</div><div class="h">requirement: 30+</div></div>
+  <div class="kpi"><div class="l">AI agreement</div><div class="v">78%</div><div class="h">accepted with no edit</div></div>
+  <div class="kpi"><div class="l">Edited</div><div class="v">5</div><div class="h">partially correct</div></div>
+  <div class="kpi"><div class="l">Rejected</div><div class="v">2</div><div class="h">wrong or unsafe</div></div>
+  <div class="kpi"><div class="l">Human corrections</div><div class="v">7</div><div class="h">requirement: 5+</div></div>
+</div>
+
+<section>
+  <h2>Issue themes</h2>
+  <div class="grid2">
+    <div class="panel"><h3>By concept</h3><div class="bar-row"><span class="bar-label">NAT</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:var(--accent)"></span></span><span class="bar-value">3</span></div>
+<div class="bar-row"><span class="bar-label">VLAN</span><span class="bar-track"><span class="bar-fill" style="width:66.7%;background:var(--accent)"></span></span><span class="bar-value">2</span></div>
+<div class="bar-row"><span class="bar-label">DHCP</span><span class="bar-track"><span class="bar-fill" style="width:66.7%;background:var(--accent)"></span></span><span class="bar-value">2</span></div>
+<div class="bar-row"><span class="bar-label">Routing</span><span class="bar-track"><span class="bar-fill" style="width:66.7%;background:var(--accent)"></span></span><span class="bar-value">2</span></div>
+<div class="bar-row"><span class="bar-label">DNS</span><span class="bar-track"><span class="bar-fill" style="width:66.7%;background:var(--accent)"></span></span><span class="bar-value">2</span></div>
+<div class="bar-row"><span class="bar-label">ACL</span><span class="bar-track"><span class="bar-fill" style="width:66.7%;background:var(--accent)"></span></span><span class="bar-value">2</span></div>
+<div class="bar-row"><span class="bar-label">Gateway</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Duplicate-IP</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Wireless-Security</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Interface-Down</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Trunking</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Subnetting</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Routing-OSPF</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">STP</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Port-Security</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Duplex-Mismatch</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Wireless</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Routing-RIP</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">SVI</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">WAN-Serial</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Inter-VLAN</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Management</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">MTU</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">VoIP-VLAN</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Observability</span><span class="bar-track"><span class="bar-fill" style="width:33.3%;background:var(--accent)"></span></span><span class="bar-value">1</span></div></div>
+    <div class="panel"><h3>By OSI layer</h3><div class="bar-row"><span class="bar-label">L3</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:var(--accent2)"></span></span><span class="bar-value">12</span></div>
+<div class="bar-row"><span class="bar-label">L2</span><span class="bar-track"><span class="bar-fill" style="width:66.7%;background:var(--accent2)"></span></span><span class="bar-value">8</span></div>
+<div class="bar-row"><span class="bar-label">L7</span><span class="bar-track"><span class="bar-fill" style="width:25.0%;background:var(--accent2)"></span></span><span class="bar-value">3</span></div>
+<div class="bar-row"><span class="bar-label">L3/L4</span><span class="bar-track"><span class="bar-fill" style="width:25.0%;background:var(--accent2)"></span></span><span class="bar-value">3</span></div>
+<div class="bar-row"><span class="bar-label">L2/L3</span><span class="bar-track"><span class="bar-fill" style="width:16.7%;background:var(--accent2)"></span></span><span class="bar-value">2</span></div>
+<div class="bar-row"><span class="bar-label">L1</span><span class="bar-track"><span class="bar-fill" style="width:16.7%;background:var(--accent2)"></span></span><span class="bar-value">2</span></div>
+<div class="bar-row"><span class="bar-label">L4</span><span class="bar-track"><span class="bar-fill" style="width:8.3%;background:var(--accent2)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">L1/L2</span><span class="bar-track"><span class="bar-fill" style="width:8.3%;background:var(--accent2)"></span></span><span class="bar-value">1</span></div></div>
+    <div class="panel"><h3>By severity</h3><div class="bar-row"><span class="bar-label">High</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:var(--warn)"></span></span><span class="bar-value">18</span></div>
+<div class="bar-row"><span class="bar-label">Medium</span><span class="bar-track"><span class="bar-fill" style="width:50.0%;background:var(--warn)"></span></span><span class="bar-value">9</span></div>
+<div class="bar-row"><span class="bar-label">Low</span><span class="bar-track"><span class="bar-fill" style="width:16.7%;background:var(--warn)"></span></span><span class="bar-value">3</span></div>
+<div class="bar-row"><span class="bar-label">Critical</span><span class="bar-track"><span class="bar-fill" style="width:11.1%;background:var(--warn)"></span></span><span class="bar-value">2</span></div></div>
+    <div class="panel"><h3>AI confidence reported</h3><div class="bar-row"><span class="bar-label">high</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:var(--accent2)"></span></span><span class="bar-value">20</span></div>
+<div class="bar-row"><span class="bar-label">medium</span><span class="bar-track"><span class="bar-fill" style="width:40.0%;background:var(--accent2)"></span></span><span class="bar-value">8</span></div>
+<div class="bar-row"><span class="bar-label">low</span><span class="bar-track"><span class="bar-fill" style="width:20.0%;background:var(--accent2)"></span></span><span class="bar-value">4</span></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Was the AI's confidence calibrated?</h2>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Confidence vs human verdict</h3>
+      <table>
+        <tr><th></th><th>Accepted</th><th>Edited</th><th>Rejected</th></tr>
+        <tr><th>high</th><td>20</td><td>0</td><td>0</td></tr>
+<tr><th>medium</th><td>5</td><td>3</td><td>0</td></tr>
+<tr><th>low</th><td>0</td><td>2</td><td>2</td></tr>
+      </table>
+      <p class="note" style="margin-top:12px">If the corrections cluster in the low and medium
+      rows, the confidence signal is useful and reviewers can triage by it. Corrections in the
+      <em>high</em> row are the dangerous ones — a confident wrong answer.</p>
+    </div>
+    <div class="panel"><h3>Concepts needing the most correction</h3><div class="bar-row"><span class="bar-label">DHCP</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:var(--bad)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Wireless-Security</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:var(--bad)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Duplex-Mismatch</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:var(--bad)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">DNS</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:var(--bad)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">NAT</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:var(--bad)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">MTU</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:var(--bad)"></span></span><span class="bar-value">1</span></div>
+<div class="bar-row"><span class="bar-label">Routing</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:var(--bad)"></span></span><span class="bar-value">1</span></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Responsible AI log — where the human overruled the model</h2>
+  <article class="card"><header><h3>C03 &middot; DHCP</h3><span class="pill" style="background:var(--warn)">Edited</span></header><p><strong>AI said</strong> (medium confidence): The DHCP pool LAN30 on R2 is misconfigured and is not handing out addresses.</p><p><strong>Actually was:</strong> No trunk uplink carrying VLAN 30 to the DHCP server, so DISCOVER never reaches R2</p><p class="note"><strong>Reviewer:</strong> Wrong device. The pool is complete and correct; show interfaces trunk shows SW2 has NO trunk, so the DISCOVER never leaves the switch. AI ignored the strongest line in the evidence.</p></article>
+<article class="card"><header><h3>C09 &middot; Wireless-Security</h3><span class="pill" style="background:var(--bad)">Rejected</span></header><p><strong>AI said</strong> (low confidence): The guest wireless password policy is weak, allowing unauthorised association to the network.</p><p><strong>Actually was:</strong> Guest VLAN is not isolated: the trunk allows all VLANs and no ACL enforces separation</p><p class="note"><strong>Reviewer:</strong> Rejected outright. The question was why an ALREADY-associated guest can reach 10.20.0.5. Authentication strength is irrelevant; the fault is that the trunk allows VLAN 1-999 and no ACL exists. AI&#x27;s own alternate hypothesis was the correct answer.</p></article>
+<article class="card"><header><h3>C18 &middot; Duplex-Mismatch</h3><span class="pill" style="background:var(--warn)">Edited</span></header><p><strong>AI said</strong> (medium confidence): A faulty or too-long Ethernet cable is causing late collisions and runts on the uplink.</p><p><strong>Actually was:</strong> Duplex mismatch: full-duplex on the switch, half-duplex on the router</p><p class="note"><strong>Reviewer:</strong> Half right. Late collisions do point at L1/L2, but the evidence literally shows Full-duplex on SW1 and Half-duplex on R1. That is a duplex mismatch, not a cable fault. Edited the root cause and kept the AI&#x27;s error-counter reasoning.</p></article>
+<article class="card"><header><h3>C23 &middot; DNS</h3><span class="pill" style="background:var(--warn)">Edited</span></header><p><strong>AI said</strong> (low confidence): The primary DNS server 192.168.99.53 is misconfigured and returning delayed answers.</p><p><strong>Actually was:</strong> Secondary DNS server 192.168.99.54 is unreachable, causing timeouts on alternate queries</p><p class="note"><strong>Reviewer:</strong> Edited. The timeout in the evidence is against .54, the SECONDARY, and R1 cannot ping .54 either. The primary is fine. Blaming the primary would have taken a working server out of service.</p></article>
+<article class="card"><header><h3>C26 &middot; NAT</h3><span class="pill" style="background:var(--bad)">Rejected</span></header><p><strong>AI said</strong> (low confidence): Too many hosts are on the inside network and the router has run out of memory for translations.</p><p><strong>Actually was:</strong> NAT pool exhausted: pool too small and overload (PAT) not applied</p><p class="note"><strong>Reviewer:</strong> Rejected. The fix suggested a reload, which our safety rule forbids, and the diagnosis invented a memory problem that no evidence supports. The real cause (a 3-address pool with no overload keyword) is visible in the same output.</p></article>
+<article class="card"><header><h3>C29 &middot; MTU</h3><span class="pill" style="background:var(--warn)">Edited</span></header><p><strong>AI said</strong> (low confidence): The ISP link is congested, causing large transfers to time out.</p><p><strong>Actually was:</strong> MTU and MSS mismatch on the tunnel black-holes large packets</p><p class="note"><strong>Reviewer:</strong> Edited. &#x27;Packet needs to be fragmented but DF set&#x27; is a textbook MTU black hole, and the tunnel has no ip mtu / tcp adjust-mss. Congestion would not produce that exact message. Note the empty evidence array -- the model cited nothing.</p><p class="flag">The model cited no evidence at all for this diagnosis.</p></article>
+<article class="card"><header><h3>C31 &middot; Routing</h3><span class="pill" style="background:var(--warn)">Edited</span></header><p><strong>AI said</strong> (medium confidence): R4 is missing a default route toward the ISP.</p><p><strong>Actually was:</strong> Mutual default routes between R4 and R5 create a routing loop</p><p class="note"><strong>Reviewer:</strong> Edited. R4 is not missing a default route -- it has one, pointed back at R5, while R5 points at R4. Adding another route would deepen the loop. Corrected to &#x27;remove the return default on R4&#x27;.</p></article>
+</section>
+
+<section>
+  <h2>Safety rules enforced in the prompt</h2>
+  <div class="panel">
+    <ol class="rules">
+      <li>Every claim must quote a line that literally appears in the show output.</li>
+      <li><code>requires_human_review</code> is always true — the tool never self-approves.</li>
+      <li>Configuration-changing commands appear only under <code>fix_steps</code>.</li>
+      <li><code>erase</code>, <code>reload</code>, and credential changes are forbidden outputs.</li>
+      <li>Empty-evidence responses are auto-flagged regardless of stated confidence.</li>
+      <li>Deterministic rule-checker findings outrank the model: a fact beats an opinion.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>Full case library</h2>
+  <div class="panel scroll">
+    <table>
+      <tr><th>Case</th><th>Concept</th><th>Layer</th><th>Severity</th>
+          <th>Symptom</th><th>Expected fault</th><th>AI conf.</th><th>Verdict</th></tr>
+      <tr><td><code>C01</code></td><td>VLAN</td><td>L2</td><td>High</td><td>PC1 has a static IP 192.168.10.5/24 but cannot ping its gateway 192.168.10.1.</td><td>Access port Fa0/1 is in VLAN 1 instead of VLAN 10</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C02</code></td><td>Gateway</td><td>L3</td><td>High</td><td>PC2 can ping other PCs in its own subnet but cannot reach anything outside.</td><td>Default gateway on PC2 is wrong (.254 configured, router is .1)</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C03</code></td><td>DHCP</td><td>L2</td><td>High</td><td>PC3 set to DHCP receives 169.254.14.22 (APIPA) and has no connectivity.</td><td>No trunk uplink carrying VLAN 30 to the DHCP server, so DISCOVER never reaches R2</td><td>medium</td><td><span class="pill sm" style="background:var(--warn)">Edited</span></td></tr>
+<tr><td><code>C04</code></td><td>Routing</td><td>L3</td><td>High</td><td>Branch PC can ping its gateway and the WAN link, but not the server 10.1.1.10.</td><td>Missing static or dynamic route to 10.1.1.0/24 on R3</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C05</code></td><td>DNS</td><td>L7</td><td>Medium</td><td>PC4 can ping 8.8.8.8 by IP but ping www.lab.local fails with could not resolve.</td><td>Configured DNS server 192.168.10.250 is offline or nonexistent</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C06</code></td><td>Duplicate-IP</td><td>L3</td><td>High</td><td>Both PCs report intermittent connectivity and Windows shows an IP conflict warning.</td><td>Duplicate IPv4 address 192.168.10.20 assigned to two hosts</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C07</code></td><td>ACL</td><td>L3/L4</td><td>High</td><td>PC7 pings its gateway fine but cannot reach the VLAN 30 server; ping to the VLAN 30 gateway works.</td><td>Inbound ACL BLOCK_SALES denies VLAN 10 to VLAN 30 traffic</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C08</code></td><td>NAT</td><td>L3</td><td>High</td><td>Inside hosts cannot reach the internet; the router itself can ping 203.0.113.2.</td><td>Missing ip nat inside on the LAN interface, so no translations are built</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C09</code></td><td>Wireless-Security</td><td>L2/L3</td><td>Critical</td><td>Guest Wi-Fi client can reach the internal file server 10.20.0.5, which policy forbids.</td><td>Guest VLAN is not isolated: the trunk allows all VLANs and no ACL enforces separation</td><td>low</td><td><span class="pill sm" style="background:var(--bad)">Rejected</span></td></tr>
+<tr><td><code>C10</code></td><td>Interface-Down</td><td>L1</td><td>Medium</td><td>PC8 has no link light and ipconfig shows Media disconnected.</td><td>Switchport Fa0/8 is administratively shut down</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C11</code></td><td>Trunking</td><td>L2</td><td>High</td><td>Hosts in VLAN 20 on SW1 cannot reach VLAN 20 hosts on SW2.</td><td>VLAN 20 is not in the trunk allowed-VLAN list</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C12</code></td><td>Subnetting</td><td>L3</td><td>High</td><td>PC9 cannot ping its configured gateway even though both look like 192.168.50.x.</td><td>Gateway 192.168.50.65 is outside the /26 subnet of PC9 (.0 to .63)</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C13</code></td><td>DHCP</td><td>L3</td><td>High</td><td>PC10 gets no address; the DHCP server is on a different subnet.</td><td>Missing ip helper-address so DHCP broadcasts are not relayed</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C14</code></td><td>Routing-OSPF</td><td>L3</td><td>High</td><td>OSPF neighbours never reach FULL; routes are missing on both routers.</td><td>Mismatched OSPF hello and dead timers between R1 and R2</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C15</code></td><td>ACL</td><td>L4</td><td>High</td><td>PC11 can ping the web server but the browser times out on http://10.1.1.20.</td><td>ACL permits ICMP but denies TCP/80, so ping works and HTTP fails</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C16</code></td><td>STP</td><td>L2</td><td>Critical</td><td>Broadcast storm symptoms: high CPU on switches and MAC table instability.</td><td>BPDU filter disabled STP on a redundant link, creating a Layer 2 loop</td><td>medium</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C17</code></td><td>Port-Security</td><td>L2</td><td>Medium</td><td>PC12 loses connectivity after being swapped for a new laptop.</td><td>Port-security violation err-disabled the port after the MAC address changed</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C18</code></td><td>Duplex-Mismatch</td><td>L1/L2</td><td>Medium</td><td>Uplink shows up/up but throughput is poor with rising error counters.</td><td>Duplex mismatch: full-duplex on the switch, half-duplex on the router</td><td>medium</td><td><span class="pill sm" style="background:var(--warn)">Edited</span></td></tr>
+<tr><td><code>C19</code></td><td>NAT</td><td>L3/L4</td><td>High</td><td>External users cannot reach the published server; internal users can.</td><td>Inbound ACL on the outside interface drops all traffic to the translated server</td><td>medium</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C20</code></td><td>Wireless</td><td>L2</td><td>High</td><td>Clients associate to the SSID but never receive an IP address.</td><td>AP port is an access port in VLAN 1 instead of a trunk carrying client VLAN 60</td><td>medium</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C21</code></td><td>Routing-RIP</td><td>L3</td><td>High</td><td>PC13 reaches the R2 LAN but replies from PC14 never come back.</td><td>R2 is not advertising 192.168.70.0/24 into RIP, giving asymmetric reachability</td><td>medium</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C22</code></td><td>SVI</td><td>L3</td><td>High</td><td>All VLAN 40 hosts lose their gateway after a switch reload.</td><td>SVI Vlan40 is administratively down</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C23</code></td><td>DNS</td><td>L7</td><td>Low</td><td>Name resolution is slow and half the lookups fail.</td><td>Secondary DNS server 192.168.99.54 is unreachable, causing timeouts on alternate queries</td><td>low</td><td><span class="pill sm" style="background:var(--warn)">Edited</span></td></tr>
+<tr><td><code>C24</code></td><td>WAN-Serial</td><td>L1</td><td>Medium</td><td>The serial link stays down/down after cabling.</td><td>DCE end is missing clock rate, so the serial link never comes up</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C25</code></td><td>Inter-VLAN</td><td>L2/L3</td><td>High</td><td>Only VLAN 10 works; VLAN 20 hosts cannot reach anything off-subnet.</td><td>Subinterface Gi0/0.20 is missing its encapsulation dot1Q 20 statement</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C26</code></td><td>NAT</td><td>L3</td><td>Medium</td><td>Internet works for a few hosts then stops for everyone else.</td><td>NAT pool exhausted: pool too small and overload (PAT) not applied</td><td>low</td><td><span class="pill sm" style="background:var(--bad)">Rejected</span></td></tr>
+<tr><td><code>C27</code></td><td>VLAN</td><td>L2</td><td>Medium</td><td>VLAN 50 hosts on SW3 cannot reach VLAN 50 hosts on SW1.</td><td>VLAN 50 does not exist on SW1 (VTP transparent, VLAN never created there)</td><td>medium</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C28</code></td><td>Management</td><td>L3</td><td>Low</td><td>Admin cannot SSH to SW1 from the management PC; console access works.</td><td>Management SVI has no IP address and is shut down</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C29</code></td><td>MTU</td><td>L3/L4</td><td>Medium</td><td>Small pings succeed, large file transfers and HTTPS pages hang.</td><td>MTU and MSS mismatch on the tunnel black-holes large packets</td><td>low</td><td><span class="pill sm" style="background:var(--warn)">Edited</span></td></tr>
+<tr><td><code>C30</code></td><td>VoIP-VLAN</td><td>L2</td><td>Medium</td><td>IP phone gets no voice VLAN and the PC behind it works only intermittently.</td><td>Voice VLAN not configured on the access port</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+<tr><td><code>C31</code></td><td>Routing</td><td>L3</td><td>High</td><td>Traffic to the internet loops and traceroute shows R4 and R5 alternating.</td><td>Mutual default routes between R4 and R5 create a routing loop</td><td>medium</td><td><span class="pill sm" style="background:var(--warn)">Edited</span></td></tr>
+<tr><td><code>C32</code></td><td>Observability</td><td>L7</td><td>Low</td><td>Log timestamps across devices disagree, making incident correlation impossible.</td><td>No NTP source configured; devices use uptime timestamps</td><td>high</td><td><span class="pill sm" style="background:var(--ok)">Accepted</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  Model: <code>claude-opus-5</code> · dashboard generated 03 Sep 2026 ·
+  regenerate with <code>python src/build_dashboard.py</code>
+</footer>
+
+</div>
+</body>
+</html>

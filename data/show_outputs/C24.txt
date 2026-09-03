@@ -1,0 +1,7 @@
+# C24 -- show-command evidence
+# Topology: R1 Se0/0/0 <-> R2 Se0/0/1 serial WAN
+
+R1# show controllers serial 0/0/0
+DCE V.35 cable, no clock rate set
+R1# show ip interface brief
+Serial0/0/0  10.0.0.1  YES manual down down

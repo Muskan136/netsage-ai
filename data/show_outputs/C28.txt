@@ -1,0 +1,7 @@
+# C28 -- show-command evidence
+# Topology: PC20 -> SW1 -> R1; management access to SW1
+
+SW1# show ip interface brief | include Vlan1
+Vlan1  unassigned  YES unset  administratively down  down
+SW1# show ip ssh
+SSH Enabled - version 2

@@ -1,0 +1,64 @@
+==========================================================================
+NetSage AI -- Deterministic Rule Checker
+Inventory: F:\muskan\netsage-ai\data\lab_inventory.json
+==========================================================================
+FOUND 11 issue(s):  HIGH=11
+
+[ 1] HIGH  R1-DUPLICATE-IP
+     target : PC5, PC6
+     issue  : IPv4 address 192.168.10.20 is configured on 2 endpoints: PC5, PC6
+     fix    : Re-address all but one endpoint, or move them to DHCP with reservations.
+
+[ 2] HIGH  R1-DUPLICATE-IP
+     target : SW2 Vlan40, R3 Gi0/1
+     issue  : IPv4 address 192.168.40.1 is configured on 2 endpoints: SW2 Vlan40, R3 Gi0/1
+     fix    : Re-address all but one endpoint, or move them to DHCP with reservations.
+
+[ 3] HIGH  R10-SVI-DOWN
+     target : SW2 Vlan40
+     issue  : SVI Vlan40 (192.168.40.1) is administratively down but serves as a gateway
+     fix    : Run: interface Vlan40 / no shutdown
+
+[ 4] HIGH  R2-MASK-MISMATCH
+     target : PC11
+     issue  : Host mask 255.255.0.0 does not match R1 Gi0/0.10 mask 255.255.255.0
+     fix    : Align the host mask with the router interface mask (255.255.255.0).
+
+[ 5] HIGH  R3-GATEWAY-MISMATCH
+     target : PC9
+     issue  : Gateway 192.168.50.65 is outside the host subnet 192.168.50.0/26
+     fix    : Set the gateway to an address inside 192.168.50.0/26, or re-address the host.
+
+[ 6] HIGH  R4-INTERFACE-DOWN
+     target : SW1 Fa0/8
+     issue  : Port Fa0/8 is administratively down but host PC8 is connected to it
+     fix    : Run: interface Fa0/8 / no shutdown
+
+[ 7] HIGH  R5-VLAN-ASSIGNMENT
+     target : SW1 Fa0/1
+     issue  : Host PC1 belongs in VLAN 10 but the port is in VLAN 1
+     fix    : Run: interface Fa0/1 / switchport access vlan 10
+
+[ 8] HIGH  R6-TRUNK-VLAN-MISSING
+     target : SW1 Fa0/24
+     issue  : Trunk does not allow VLAN(s) 20 that carry live hosts
+     fix    : Run: interface Fa0/24 / switchport trunk allowed vlan add 20
+
+[ 9] HIGH  R7-NO-ENCAPSULATION
+     target : R1 Gi0/0.20
+     issue  : Subinterface Gi0/0.20 has an IP address but no dot1Q encapsulation
+     fix    : Run: interface Gi0/0.20 / encapsulation dot1Q 20
+
+[10] HIGH  R8-MISSING-ROUTE
+     target : R3
+     issue  : R3 has no route to 10.1.1.0/24 required for PC19 traffic
+     fix    : Add: ip route 10.1.1.0 255.255.255.0 <next-hop>, or advertise it in the IGP.
+
+[11] HIGH  R9-NAT-NO-INSIDE
+     target : R1
+     issue  : NAT is configured with an outside interface but no interface marked 'ip nat inside'
+     fix    : Run: interface <lan> / ip nat inside
+
+--------------------------------------------------------------------------
+These findings are deterministic. They are facts about the config and
+do not require AI confirmation -- but a human still applies the fix.

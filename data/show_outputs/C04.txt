@@ -1,0 +1,9 @@
+# C04 -- show-command evidence
+# Topology: Branch PC -> SW3 -> R3 -> WAN -> R1 -> Server 10.1.1.10
+
+R3# show ip route
+C  192.168.40.0/24 is directly connected, Gi0/1
+C  10.10.10.0/30  is directly connected, Se0/0/0
+(no route to 10.1.1.0/24)
+R3# ping 10.1.1.10
+.....  Success rate is 0 percent (0/5)

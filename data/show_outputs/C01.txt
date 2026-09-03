@@ -1,0 +1,12 @@
+# C01 -- show-command evidence
+# Topology: PC1 (VLAN 10) -> SW1 Fa0/1 -> R1 Gi0/0.10 router-on-a-stick
+
+SW1# show vlan brief
+VLAN Name      Status    Ports
+---- --------- --------- -----------------------------
+1    default   active    Fa0/2, Fa0/3
+10   SALES     active    Fa0/5
+SW1# show run interface fa0/1
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 1

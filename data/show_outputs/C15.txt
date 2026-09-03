@@ -1,0 +1,8 @@
+# C15 -- show-command evidence
+# Topology: PC11 -> SW1 -> R1 -> Web server 10.1.1.20 (HTTP)
+
+R1# show access-lists
+Extended IP access list WEB_FILTER
+ 10 permit icmp any any
+ 20 deny tcp any any eq www (312 matches)
+ 30 permit ip any any

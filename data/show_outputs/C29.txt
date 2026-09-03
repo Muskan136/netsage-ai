@@ -1,0 +1,9 @@
+# C29 -- show-command evidence
+# Topology: PC21 -> SW2 -> R2 -> internet; MTU-sensitive tunnel path
+
+PC21> ping 8.8.8.8 -l 1472 -f
+Packet needs to be fragmented but DF set.
+R2# show interfaces tunnel0
+ MTU 1514 bytes
+R2# show run interface tunnel0
+(no ip mtu / no tcp adjust-mss)

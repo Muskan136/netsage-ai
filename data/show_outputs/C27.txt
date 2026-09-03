@@ -1,0 +1,9 @@
+# C27 -- show-command evidence
+# Topology: PC19 -> SW3; VLAN 50 newly created on SW3 only
+
+SW3# show vlan brief | include 50
+50  LAB50  active  Fa0/18
+SW1# show vlan brief | include 50
+(no VLAN 50)
+SW1# show vtp status
+VTP Mode: Transparent

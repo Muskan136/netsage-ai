@@ -1,0 +1,9 @@
+# C14 -- show-command evidence
+# Topology: R1 <-> R2 OSPF area 0 over Se0/0/0
+
+R1# show ip ospf neighbor
+(no neighbours)
+R1# show ip ospf interface se0/0/0
+ Hello 10, Dead 40, Area 0
+R2# show ip ospf interface se0/0/0
+ Hello 30, Dead 120, Area 0

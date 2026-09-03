@@ -1,0 +1,11 @@
+# C08 -- show-command evidence
+# Topology: Inside LAN 192.168.1.0/24 -> R1 (NAT) -> ISP 203.0.113.2
+
+R1# show ip nat translations
+(empty)
+R1# show run | include ip nat
+ ip nat inside source list 1 interface Se0/0/0 overload
+R1# show run interface gi0/0
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+(no ip nat inside)

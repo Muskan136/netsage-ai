@@ -1,0 +1,10 @@
+# C25 -- show-command evidence
+# Topology: PC17 (VLAN 10) -> SW1 -> R1 router-on-a-stick
+
+R1# show run | section GigabitEthernet0/0
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+interface GigabitEthernet0/0.20
+ ip address 192.168.20.1 255.255.255.0
+(no encapsulation dot1Q 20)

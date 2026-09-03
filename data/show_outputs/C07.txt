@@ -1,0 +1,10 @@
+# C07 -- show-command evidence
+# Topology: PC7 (VLAN 10) -> R1 -> VLAN 30 Server 192.168.30.10
+
+R1# show access-lists
+Extended IP access list BLOCK_SALES
+ 10 deny ip 192.168.10.0 0.0.0.255 192.168.30.0 0.0.0.255 (48 matches)
+ 20 permit ip any any
+R1# show ip interface gi0/0.30
+Outgoing access list is not set
+Inbound access list is BLOCK_SALES

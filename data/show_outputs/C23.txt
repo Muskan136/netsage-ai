@@ -1,0 +1,10 @@
+# C23 -- show-command evidence
+# Topology: PC16 -> SW1 -> R1 -> DNS 192.168.99.53
+
+PC16> ipconfig /all
+DNS Servers . . : 192.168.99.53
+                  192.168.99.54
+PC16> nslookup srv1.lab.local 192.168.99.54
+DNS request timed out.
+R1# ping 192.168.99.54
+.....  Success rate is 0 percent

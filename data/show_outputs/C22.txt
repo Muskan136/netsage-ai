@@ -1,0 +1,7 @@
+# C22 -- show-command evidence
+# Topology: PC15 -> SW2 -> R2; VLAN 40 SVI used as gateway
+
+SW2# show ip interface brief | include Vlan40
+Vlan40  192.168.40.1  YES manual administratively down down
+SW2# show vlan brief | include 40
+40  FINANCE  active  Fa0/14, Fa0/15

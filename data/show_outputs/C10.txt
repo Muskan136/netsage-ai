@@ -1,0 +1,8 @@
+# C10 -- show-command evidence
+# Topology: PC8 -> SW1 Fa0/8
+
+SW1# show ip interface brief | include Fa0/8
+FastEthernet0/8   unassigned  YES unset  administratively down  down
+SW1# show run interface fa0/8
+interface FastEthernet0/8
+ shutdown

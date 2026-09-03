@@ -1,0 +1,9 @@
+# C31 -- show-command evidence
+# Topology: PC23 -> SW4 -> R4 -> R5 (default route path)
+
+R4# show ip route static
+S* 0.0.0.0/0 [1/0] via 10.0.45.5
+R5# show ip route static
+S* 0.0.0.0/0 [1/0] via 10.0.45.4
+PC23> tracert 8.8.8.8
+ 1 10.0.45.4  2 10.0.45.5  3 10.0.45.4 ...

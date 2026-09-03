@@ -1,0 +1,9 @@
+# C02 -- show-command evidence
+# Topology: PC2 -> SW1 -> R1 Gi0/0 (192.168.20.1/24)
+
+PC2> ipconfig
+IPv4 Address. . . : 192.168.20.50
+Subnet Mask . . . : 255.255.255.0
+Default Gateway . : 192.168.20.254
+R1# show ip interface brief
+GigabitEthernet0/0  192.168.20.1  YES manual up  up

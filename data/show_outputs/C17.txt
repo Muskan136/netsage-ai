@@ -1,0 +1,10 @@
+# C17 -- show-command evidence
+# Topology: PC12 -> SW3 -> R3; port-security enabled on Fa0/12
+
+SW3# show interfaces fa0/12 status
+Fa0/12  err-disabled
+SW3# show port-security interface fa0/12
+Port Security     : Enabled
+Violation Mode    : Shutdown
+Last Source Addr  : 00E0.B0AA.1234
+Security Violation Count : 1

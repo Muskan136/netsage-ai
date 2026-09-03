@@ -1,0 +1,9 @@
+# C32 -- show-command evidence
+# Topology: PC24 -> SW1 -> R1; NTP and logging for the troubleshooting workflow
+
+R1# show ntp status
+Clock is unsynchronized, stratum 16
+SW1# show ntp associations
+(no associations)
+R1# show logging
+Log Buffer (4096 bytes): timestamps uptime

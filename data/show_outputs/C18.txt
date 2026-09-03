@@ -1,0 +1,8 @@
+# C18 -- show-command evidence
+# Topology: R1 Gi0/1 <-> SW1 Fa0/1 uplink
+
+SW1# show interfaces fa0/1
+ Full-duplex, 100Mb/s
+ 1043 late collisions, 217 runts
+R1# show interfaces gi0/1
+ Half-duplex, 100Mb/s

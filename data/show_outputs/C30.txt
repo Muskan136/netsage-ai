@@ -1,0 +1,10 @@
+# C30 -- show-command evidence
+# Topology: PC22 -> SW1 Fa0/22 with a daisy-chained IP phone
+
+SW1# show run interface fa0/22
+interface FastEthernet0/22
+ switchport mode access
+ switchport access vlan 10
+(no switchport voice vlan)
+SW1# show vlan brief | include VOICE
+150  VOICE  active

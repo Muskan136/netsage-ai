@@ -1,0 +1,9 @@
+# C09 -- show-command evidence
+# Topology: Laptop -> WAP-Guest (SSID LAB-GUEST) -> SW4 -> R4
+
+SW4# show run interface fa0/24
+interface FastEthernet0/24
+ switchport mode trunk
+ switchport trunk allowed vlan 1-999
+R4# show access-lists
+(none configured)

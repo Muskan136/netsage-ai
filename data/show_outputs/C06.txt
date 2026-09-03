@@ -1,0 +1,9 @@
+# C06 -- show-command evidence
+# Topology: PC5 and PC6 both in VLAN 10 on SW1
+
+PC5> ipconfig
+IPv4 Address . . : 192.168.10.20
+PC6> ipconfig
+IPv4 Address . . : 192.168.10.20
+SW1# show mac address-table | include 192
+(two ports flapping for the same host entry)

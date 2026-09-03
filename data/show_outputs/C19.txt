@@ -1,0 +1,9 @@
+# C19 -- show-command evidence
+# Topology: Remote PC -> R6 -> internal server 172.16.5.10 via static NAT
+
+R6# show ip nat translations
+Pro Inside global  Inside local  Outside local Outside global
+--- 203.0.113.50   172.16.5.10   ---           ---
+R6# show access-lists
+Extended IP access list OUTSIDE_IN
+ 10 deny ip any any (2044 matches)

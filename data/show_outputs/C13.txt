@@ -1,0 +1,10 @@
+# C13 -- show-command evidence
+# Topology: PC10 DHCP client on VLAN 10, DHCP server across R1
+
+R1# show run interface gi0/0.10
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+(no ip helper-address)
+DHCPSRV# show ip dhcp binding
+(empty)

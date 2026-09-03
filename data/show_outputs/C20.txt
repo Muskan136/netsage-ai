@@ -1,0 +1,10 @@
+# C20 -- show-command evidence
+# Topology: Wireless clients on WLAN LAB-CORP, WAP + SW4 + R4
+
+SW4# show run interface fa0/20
+interface FastEthernet0/20
+ switchport mode access
+ switchport access vlan 1
+WAP: management VLAN 1, client VLAN 60
+R4# show ip dhcp pool WLAN60
+ Pool WLAN60 : 0 leases
