@@ -1,60 +1,94 @@
-# NetSage AI
+<div align="center">
 
-**AICTE–Cisco Virtual Internship 2026 — AI Domain, Project 2: Applied AI + Network Troubleshooting**
+# 🛰️ NetSage AI
 
-An AI-assisted troubleshooter for Cisco Packet Tracer lab networks. It reads a symptom and
-`show`-command output, proposes a likely root cause with the OSI layer, the next command to
-run and an evidence-backed fix — and **always** requires a human to review before anything is
-accepted.
+### An AI troubleshooting assistant for Cisco lab networks — where a human reviews every single diagnosis before it counts.
 
-🔗 **Live dashboard:** *(paste your GitHub Pages / Streamlit link here after deploying — see [Deployment](#deployment))*
+**AICTE × Cisco Virtual Internship 2026 · AI Domain · Project 2**
+
+[![Live Dashboard](https://img.shields.io/badge/🌐_Live_Dashboard-View_Now-2a78d6?style=for-the-badge)](https://muskan136.github.io/netsage-ai/)
+[![GitHub](https://img.shields.io/badge/GitHub-Muskan136-181717?style=for-the-badge&logo=github)](https://github.com/Muskan136)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Muskan_Sondhiya-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/muskan-sondhiya-2924a527a/)
+
+![Cases](https://img.shields.io/badge/lab_cases-32-2a78d6)
+![Agreement](https://img.shields.io/badge/AI_agreement-78%25-0ca30c)
+![Corrections](https://img.shields.io/badge/human_corrections-7-fab219)
+![Rules](https://img.shields.io/badge/deterministic_rules-10-2a78d6)
+![Auto-applied fixes](https://img.shields.io/badge/auto--applied_fixes-0-d03b3b)
+![Python](https://img.shields.io/badge/python-3.9+-3776AB?logo=python&logoColor=white)
+
+### 👉 **[Open the live dashboard](https://muskan136.github.io/netsage-ai/)** &nbsp;·&nbsp; **[Browse the code](https://github.com/Muskan136/netsage-ai)**
+
+</div>
 
 ---
 
-## What this project does
+## The problem
+
+Junior network engineers know the individual commands but struggle to connect a **symptom** to a
+**root cause**. When a PC gets an IP address but cannot reach a server — is it VLAN, routing,
+DHCP, DNS, ACL, or NAT?
+
+NetSage reads a symptom and real `show`-command output and proposes a likely fault, the OSI
+layer, the next command to run, and an evidence-backed fix. Then it stops and waits for a person.
+
+## How it works
 
 ```
-                 ┌─────────────────┐
-  Lab case ─────►│  Rule checker   │  deterministic Python checks (no AI)
-  symptom +      │  10 rules       │  duplicate IP, mask, gateway, VLAN,
-  show output    └────────┬────────┘  trunk, encapsulation, route, NAT, SVI
-                          │
-                          ▼
-                 ┌─────────────────┐
-                 │  NetSage AI     │  structured JSON prompt → root cause,
-                 │  (Claude API)   │  confidence, evidence, next command, fix
-                 └────────┬────────┘
-                          │
-                          ▼
-                 ┌─────────────────┐
-                 │  HUMAN REVIEW   │  Accepted / Edited / Rejected — mandatory
-                 └────────┬────────┘
-                          │
-                          ▼
-                 ┌─────────────────┐
-                 │  Dashboard +    │  themes, severity, AI-vs-human agreement,
-                 │  Responsible AI │  and every case the AI got wrong
-                 └─────────────────┘
+   Lab case            Rule checker           NetSage AI          HUMAN REVIEW         Dashboard
+  symptom +    ──►   10 deterministic   ──►   root cause,    ──►   Accepted /    ──►   + Responsible
+ show output          rules, NO AI            confidence,           Edited /            AI log
+                                              quoted evidence,      Rejected
+                         ▲                    proposed fix             ▲
+                    these are FACTS          these are OPINIONS    MANDATORY —
+                  the checker wins any                          the only path to a fix
+                     disagreement                          the AI never writes to a device
 ```
 
-**The AI never applies a fix.** It produces a recommendation with `requires_human_review: true`
-on every response. A person runs the approved commands.
+**The AI never applies a fix.** Every response carries `requires_human_review: true`. It has no
+write path to any network device. A person runs the approved commands.
 
 ## Results
 
 | Metric | Value | Requirement |
 |---|---|---|
 | Troubleshooting cases | **32** | 30+ |
-| Fault categories covered | VLAN, gateway, DHCP, DNS, routing (static/RIP/OSPF), ACL, NAT, wireless, STP, trunking, subnetting, port-security, duplex, MTU, SVI, VoIP, serial WAN, observability | multiple |
+| Fault categories | **25** — VLAN, gateway, DHCP, DNS, routing (static/RIP/OSPF), ACL, NAT, wireless, STP, trunking, subnetting, port-security, duplex, MTU, SVI, VoIP, serial WAN, observability | multiple |
 | AI agreement with expert answer | **78%** (25/32 accepted unchanged) | — |
 | Cases corrected by a human | **7** (5 edited, 2 rejected) | 5+ |
-| Deterministic rules implemented | **10**, firing 11 findings on the lab inventory | — |
+| Deterministic rules | **10**, firing 11 findings on the lab inventory | — |
+| Fixes applied automatically | **0**, by design | — |
+
+## The most interesting part: where the AI was wrong
+
+Every wrong answer was fluent, plausible, and confident-sounding. What separated them from the
+right ones was **evidence discipline**.
+
+| Case | AI said | Actually was | Verdict |
+|---|---|---|---|
+| **C26** NAT | "Router ran out of memory — **reload the router**" | NAT pool exhausted, no `overload` keyword | ✕ Rejected |
+| **C09** Wireless | "Guest password policy is weak" | Guest VLAN not isolated — trunk allows VLAN 1-999, no ACL | ✕ Rejected |
+| **C03** DHCP | "The DHCP pool is misconfigured" | No trunk carrying VLAN 30 — DISCOVER never leaves the switch | ✎ Edited |
+| **C31** Routing | "R4 is missing a default route" | Mutual default routes — the proposed fix would have **deepened the loop** | ✎ Edited |
+| **C29** MTU | "The ISP link is congested" — citing **zero evidence** | MTU/MSS mismatch black-holing large packets | ✎ Edited |
+
+C26 recommended reloading a router on no evidence. That single output shaped the safety rules
+more than any accuracy result did. Full write-up: **[`reports/responsible_ai_log.md`](reports/responsible_ai_log.md)**.
+
+## Safety model
+
+1. **Quote or stay quiet** — every claim must cite a line that literally appears in the show output.
+2. **Never self-approves** — `requires_human_review` is true on every response.
+3. **Fixes are proposals** — config-changing commands appear only inside `fix_steps`.
+4. **No destructive remediation** — `erase`, `reload` and credential changes are forbidden outputs *(added after C26)*.
+5. **Empty evidence is auto-flagged** regardless of stated confidence *(added after C29)*.
+6. **Facts outrank opinions** — where the rule checker and the model disagree, the checker wins.
 
 ## Repository layout
 
 ```
 netsage-ai/
-├── app.py                        Streamlit dashboard + review console (the demo)
+├── app.py                        Streamlit dashboard + review console
 ├── requirements.txt
 ├── data/
 │   ├── cases.csv                 ★ 32 cases: symptom, evidence, fault, layer, concept, severity
@@ -72,7 +106,7 @@ netsage-ai/
 │   ├── seed_responses.py         rebuilds the recorded response + review fixtures
 │   └── build_dashboard.py        renders the static dashboard
 ├── docs/
-│   ├── index.html                ★ static dashboard (GitHub Pages, zero dependencies)
+│   ├── index.html                ★ the live dashboard (GitHub Pages, zero dependencies)
 │   └── DEMO_SCRIPT.md            5–10 minute demo video script, shot by shot
 └── reports/
     ├── responsible_ai_log.md     ★ the 7 cases where a human overruled the AI
@@ -86,13 +120,13 @@ netsage-ai/
 pip install -r requirements.txt
 ```
 
-Run the deterministic checker (no API key, no network):
+Run the deterministic checker — no API key, no network:
 
 ```bash
 python src/rule_checker.py
 ```
 
-Run the dashboard:
+Run the interactive dashboard:
 
 ```bash
 streamlit run app.py
@@ -104,7 +138,7 @@ Replay the recorded AI diagnoses in the terminal:
 python src/ai_diagnose.py
 ```
 
-Regenerate the static HTML dashboard:
+Rebuild the static dashboard:
 
 ```bash
 python src/build_dashboard.py
@@ -118,80 +152,36 @@ Everything above works with no credentials. To call the model for real:
 pip install anthropic
 ```
 
-Set `ANTHROPIC_API_KEY` in your environment (or run `ant auth login`), then:
+Set `ANTHROPIC_API_KEY` in your environment, then:
 
 ```bash
 python src/ai_diagnose.py --live
 ```
 
-This uses `claude-opus-5` with adaptive thinking, a server-enforced JSON schema so every
-response is parseable, and server-side fallbacks enabled so a declined request is routed
-rather than failing the batch. Results are written back to `data/ai_responses.json`.
+Uses `claude-opus-5` with adaptive thinking, a server-enforced JSON schema so every response is
+parseable, and server-side fallbacks so a declined request is routed rather than failing the
+batch. Results are written back to `data/ai_responses.json`.
 
-## Deployment
+## Design notes
 
-Three options, easiest first. **Option A is the one to use for your submission** — it gives
-you a public URL with no account setup beyond GitHub.
+The dashboard's colours were **validated, not eyeballed**. Running the accessibility checks
+surfaced a real problem: under deuteranopia the Accepted-green and Rejected-red sit at
+ΔE 4.1 — effectively identical. So every verdict is carried by an **icon plus a written label**,
+and colour is only reinforcement. Magnitude charts are single-series (colour encodes nothing;
+bar length carries the value), and a full table view of all 32 cases is always available.
 
-### Option A — GitHub Pages (static dashboard, free, ~5 minutes)
+## Author
 
-1. Create a GitHub repo and push this folder:
-   ```bash
-   git init
-   git add .
-   git commit -m "NetSage AI - AICTE Cisco internship project"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/netsage-ai.git
-   git push -u origin main
-   ```
-2. On GitHub: **Settings → Pages → Source: Deploy from a branch → Branch: `main`, Folder: `/docs`** → Save.
-3. Wait ~1 minute. Your dashboard is live at
-   `https://<your-username>.github.io/netsage-ai/`
-4. Paste that URL at the top of this README and into the submission form.
+**Muskan Sondhiya**
 
-Regenerate `docs/index.html` with `python src/build_dashboard.py` and push again whenever the
-data changes.
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Muskan_Sondhiya-0A66C2?logo=linkedin)](https://www.linkedin.com/in/muskan-sondhiya-2924a527a/)
+[![GitHub](https://img.shields.io/badge/GitHub-Muskan136-181717?logo=github)](https://github.com/Muskan136)
 
-### Option B — Streamlit Community Cloud (interactive app, free)
+AICTE × Cisco Virtual Internship 2026 · AI Domain · Project 2: NetSage AI
 
-The static page is a summary; this deploys the full clickable console with the case explorer,
-filters and live rule checker.
+---
 
-1. Push to GitHub as above.
-2. Go to **share.streamlit.io** → sign in with GitHub → **New app**.
-3. Repository `<your-username>/netsage-ai`, branch `main`, main file path `app.py`.
-4. Deploy. You get `https://<something>.streamlit.app`.
-
-No secrets are needed — the app reads the recorded responses and never calls the API. (If you
-later want live diagnosis in the deployed app, add `ANTHROPIC_API_KEY` under **App settings →
-Secrets**; never commit a key to the repo.)
-
-### Option C — run locally for the demo video
-
-```bash
-streamlit run app.py
-```
-Opens at `http://localhost:8501`. This is the simplest way to record the demo — see
-[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
-
-## How the safety model works
-
-1. **Deterministic first.** `rule_checker.py` runs 10 rules against the lab inventory with no
-   model involved. Its findings are facts and outrank any AI opinion.
-2. **Structured, evidence-bound output.** The prompt forces a JSON schema; the model must
-   quote lines that literally appear in the show output. Empty-evidence responses are
-   auto-flagged.
-3. **Mandatory human review.** Every response carries `requires_human_review: true`. Reviewers
-   record Accepted / Edited / Rejected plus a note in `human_review.csv`.
-4. **Forbidden outputs.** The system prompt bans `erase`, `reload` and credential changes.
-   This rule exists because of case C26 — see the Responsible AI log.
-5. **The tool never touches a device.** It has no write path to any network equipment.
-
-## Team
-
-| Name | Role |
-|---|---|
-| *(your name)* | Cases, prompt design, review |
-| *(teammate)* | Rule checker, dashboard, demo |
-
-Internship: AICTE–Cisco Virtual Internship 2026 · Domain: AI · Project 2: NetSage AI
+<sub>**Note on reproducibility:** the checked-in AI responses in `data/ai_responses.json` are a
+recorded fixture set so the dashboard and demo run without an API key. The live pipeline in
+`src/ai_diagnose.py --live` is real; the saved responses are its output. Limitations are
+documented in the Responsible AI log.</sub>

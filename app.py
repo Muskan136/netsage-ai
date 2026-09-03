@@ -25,9 +25,30 @@ from rule_checker import run_checks  # noqa: E402
 
 st.set_page_config(page_title="NetSage AI", page_icon="🛰️", layout="wide")
 
-SEVERITY_COLOURS = {"Critical": "#b3261e", "High": "#c25e00",
-                    "Medium": "#8a6d00", "Low": "#3a6b35"}
-VERDICT_COLOURS = {"Accepted": "#2e7d32", "Edited": "#b26a00", "Rejected": "#b3261e"}
+AUTHOR = "Muskan Sondhiya"
+GITHUB_USER = "https://github.com/Muskan136"
+GITHUB_REPO = "https://github.com/Muskan136/netsage-ai"
+LINKEDIN = "https://www.linkedin.com/in/muskan-sondhiya-2924a527a/"
+LIVE_SITE = "https://muskan136.github.io/netsage-ai/"
+
+# Fixed status palette. Under red-green colour blindness the Accepted-green and
+# Rejected-red are near-identical (Delta E 4.1), so every verdict is ALSO carried
+# by an icon and a written label -- colour is reinforcement, never the signal.
+VERDICT_COLOURS = {"Accepted": "#0ca30c", "Edited": "#fab219", "Rejected": "#d03b3b"}
+VERDICT_ICONS = {"Accepted": "✓", "Edited": "✎", "Rejected": "✕"}
+SEVERITY_COLOURS = {"Critical": "#d03b3b", "High": "#ec835a",
+                    "Medium": "#fab219", "Low": "#0ca30c"}
+
+st.markdown("""
+<style>
+  .block-container { padding-top: 2.2rem; }
+  h1 { letter-spacing: -0.03em; }
+  [data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; }
+  .ns-chip { display:inline-flex; align-items:center; gap:6px; font-size:12.5px;
+             font-weight:600; padding:3px 10px; border-radius:999px;
+             border:1px solid rgba(128,128,128,.3); }
+</style>
+""", unsafe_allow_html=True)
 
 
 @st.cache_data
@@ -50,6 +71,24 @@ def read_show_output(rel_path):
 cases, review, ai, payload, inventory = load_all()
 merged = cases.merge(review[["case_id", "verdict", "ai_confidence", "reviewer_note",
                              "evidence_cited"]], on="case_id")
+
+with st.sidebar:
+    st.markdown("### 🛰️ NetSage AI")
+    st.caption("AICTE × Cisco Virtual Internship 2026 · AI Domain · Project 2")
+    st.divider()
+    st.markdown("**" + AUTHOR + "**")
+    st.caption("Built and reviewed by")
+    st.markdown(
+        "[💼 LinkedIn](" + LINKEDIN + ")  \n"
+        "[💻 GitHub profile](" + GITHUB_USER + ")  \n"
+        "[📦 Project repository](" + GITHUB_REPO + ")  \n"
+        "[🌐 Live dashboard](" + LIVE_SITE + ")"
+    )
+    st.divider()
+    st.caption(
+        "The AI never applies a fix. Every diagnosis carries "
+        "`requires_human_review: true` and a person approves, edits or rejects it."
+    )
 
 st.title("🛰️ NetSage AI")
 st.caption("AI-assisted troubleshooting for Cisco lab networks — every diagnosis "
@@ -137,11 +176,15 @@ with tab_cases:
 
             sev_colour = SEVERITY_COLOURS.get(row.severity, "#555")
             vc = VERDICT_COLOURS.get(row.verdict, "#555")
+            vi = VERDICT_ICONS.get(row.verdict, "•")
+            # Icon + word carry the meaning; the colour only reinforces it.
             st.markdown(
                 f"### {case_id} — {row.concept_tag}  \n"
-                f"<span style='color:{sev_colour};font-weight:600'>{row.severity} severity</span> · "
-                f"{row.osi_layer} · "
-                f"<span style='color:{vc};font-weight:600'>{row.verdict} by reviewer</span>",
+                f"<span class='ns-chip'><span style='color:{sev_colour}'>●</span>"
+                f"{row.severity} severity</span> &nbsp;"
+                f"<span class='ns-chip'>{row.osi_layer}</span> &nbsp;"
+                f"<span class='ns-chip'><span style='color:{vc}'>{vi}</span>"
+                f"{row.verdict} by reviewer</span>",
                 unsafe_allow_html=True,
             )
             st.write("**Topology:** " + row.topology_note)
@@ -233,3 +276,18 @@ with tab_rai:
         "5. Empty-evidence responses are auto-flagged regardless of confidence."
     )
     st.caption(f"Model: {payload.get('model')} · mode: {payload.get('mode')}")
+
+st.divider()
+foot_l, foot_r = st.columns([2, 1])
+with foot_l:
+    st.markdown(
+        "**" + AUTHOR + "** · AICTE × Cisco Virtual Internship 2026 · AI Domain · Project 2  \n"
+        "[LinkedIn](" + LINKEDIN + ") · [GitHub](" + GITHUB_USER + ") · "
+        "[Project repository](" + GITHUB_REPO + ") · [Live dashboard](" + LIVE_SITE + ")"
+    )
+with foot_r:
+    st.caption(
+        "The checked-in AI responses are a recorded fixture set so this app runs with no "
+        "API key. The live pipeline (`python src/ai_diagnose.py --live`) is real; the saved "
+        "responses are its output."
+    )
