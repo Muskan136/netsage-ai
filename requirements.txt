@@ -1,5 +1,5 @@
-streamlit>=1.30
-pandas>=2.0
+streamlit==1.68.0
+pandas==3.1.2
 
-# Optional - only needed for live AI diagnosis (python src/ai_diagnose.py --live)
-# anthropic>=1.0
+# Optional - only for live AI diagnosis (python src/ai_diagnose.py --live)
+# anthropic==2.19.0

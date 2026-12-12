@@ -135,7 +135,7 @@ with tab_overview:
 
     st.subheader("Was the AI's confidence calibrated?")
     pivot = pd.crosstab(merged.ai_confidence, merged.verdict)
-    st.dataframe(pivot, use_container_width=True)
+    st.dataframe(pivot, width="stretch")
     st.caption(
         "Reading this table is the point of the exercise: if the model's low-confidence "
         "answers are the ones humans had to correct, the confidence signal is doing its "
@@ -235,7 +235,7 @@ with tab_checker:
     else:
         st.error(f"{len(findings)} deterministic issue(s) found")
         st.dataframe(pd.DataFrame(findings)[["severity", "rule", "target", "message", "fix"]],
-                     use_container_width=True, hide_index=True)
+                     width="stretch", hide_index=True)
     with st.expander("Rules implemented"):
         st.markdown(
             "- **R1** duplicate IPv4 address\n"

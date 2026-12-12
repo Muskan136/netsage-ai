@@ -17,7 +17,7 @@
 ![Auto-applied fixes](https://img.shields.io/badge/auto--applied_fixes-0-d03b3b)
 ![Python](https://img.shields.io/badge/python-3.9+-3776AB?logo=python&logoColor=white)
 
-### 👉 **[Open the live dashboard](https://muskan136.github.io/netsage-ai/)** &nbsp;·&nbsp; **[Browse the code](https://github.com/Muskan136/netsage-ai)**
+### 👉 **[Open the live app](https://muskan-netsage-ai.streamlit.app)** &nbsp;·&nbsp; **[Static dashboard](https://muskan136.github.io/netsage-ai/)** &nbsp;·&nbsp; **[Browse the code](https://github.com/Muskan136/netsage-ai)**
 
 </div>
 
