@@ -31,9 +31,9 @@ async function dashboardPage() {
     h("div", { class: "grid g4 mb" }, stat("Diagnoses run", s.diagnoses, "by you"), stat("Reviewed", s.reviewed, s.diagnoses ? pct(s.reviewed / s.diagnoses) + " of runs" : "none yet"), stat("Human agreement", s.agreement == null ? "–" : pct(s.agreement), "accepted without edit"), stat("Auto-flagged", s.flagged, "needed extra care")),
     s.last_eval ? h("div", { class: "card mb" }, h("h3", {}, "Latest measured evaluation"), h("div", { class: "row" }, h("b", { style: "font-size:1.4rem" }, pct(s.last_eval.accuracy)), h("span", { class: "muted" }, `${s.last_eval.match} match · ${s.last_eval.partial} partial · ${s.last_eval.miss} miss over ${s.last_eval.n} live cases`), h("a", { href: "#/evaluation" }, "details →")))
       : h("div", { class: "card mb", style: "border-style:dashed" }, h("b", {}, "No measured accuracy yet. "), "Metrics on this dashboard come only from diagnoses you run and review. Run a live evaluation to measure the model on the case library.", h("div", { class: "mt" }, h("a", { class: "btn sm", href: "#/evaluation" }, "Run evaluation"))),
-    h("div", { class: "grid g2" }, h("div", { class: "card" }, h("h3", {}, "Case library by concept"), chart("bar", s.library.map(x => x.concept), [{ label: "Cases", data: s.library.map(x => x.n) }], { horizontal: true, height: 260 })),
-      h("div", { class: "grid" }, h("div", { class: "card" }, h("h3", {}, "By OSI layer"), chart("doughnut", s.layers.map(x => x.osi_layer), [{ data: s.layers.map(x => x.n) }], { height: 150 })),
-        h("div", { class: "card" }, h("h3", {}, "Your review verdicts"), s.reviewed ? chart("doughnut", Object.keys(s.reviews), [{ data: Object.values(s.reviews) }], { height: 150 }) : h("div", { class: "muted sm" }, "Review a diagnosis to see this chart.")))));
+    h("div", { class: "grid g2" }, h("div", { class: "card" }, h("h3", {}, "Most common fault concepts"), chart("bar", s.library.slice(0, 10).map(x => x.concept), [{ label: "Cases", data: s.library.slice(0, 10).map(x => x.n) }], { horizontal: true })),
+      h("div", { class: "grid" }, h("div", { class: "card" }, h("h3", {}, "By OSI layer"), chart("doughnut", s.layers.map(x => x.osi_layer), [{ data: s.layers.map(x => x.n) }], { height: 160 })),
+        h("div", { class: "card" }, h("h3", {}, "Your review verdicts"), s.reviewed ? chart("doughnut", Object.keys(s.reviews), [{ data: Object.values(s.reviews) }], { height: 160 }) : h("div", { class: "muted sm" }, "Review a diagnosis to see this chart.")))));
 }
 
 async function diagnosePage() {
